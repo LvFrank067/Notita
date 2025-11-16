@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Te llegó esta notita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --celeste: #e5d4ff;              /* lila suave */
+      --celeste-oscuro: #9b5de5;       /* púrpura vibrante */
+      --texto: #231430;
+      --papel: #fffefe;
+      --borde: #d7b4ff;
+      --sombra: rgba(70,20,90,0.08);
+    }
+    *{box-sizing:border-box}
+    body{font-family: 'Montserrat',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:#ffffff; margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px; color:var(--texto)}
+    .stage{width:100%; max-width:920px; text-align:center}
+    .note-thumb{cursor:pointer; display:inline-block; border-radius:0; overflow:hidden; box-shadow:none; transition:transform .28s; border:none;}
+    .note-thumb:hover{transform:translateY(-6px) scale(1.02)}
+    .note-thumb img{display:block; width:300px; height:auto}
+    .title{margin-top:12px; font-weight:600; color:var(--celeste-oscuro);}
+    .sheet-wrap{display:none; margin-top:28px;}
+    .sheet{position:relative; margin:0 auto; width:720px; max-width:92%; background:var(--papel); border-radius:14px; border:6px solid var(--celeste); box-shadow:0 18px 40px var(--sombra); padding:36px 40px; overflow:hidden}
+    .sheet::before{content:''; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(circle at 10% 10%, rgba(155,93,229,0.06) 0 6px, transparent 7px), radial-gradient(circle at 80% 30%, rgba(155,93,229,0.05) 0 6px, transparent 7px); mix-blend-mode:normal}
+    .sheet h1{font-family:'Playfair Display', serif; margin:6px 0 12px; font-size:34px; color:var(--celeste-oscuro)}
+    .sheet p.lead{font-size:18px; margin:0 0 18px; color:#43255c; opacity:0.95}
+    .letter{background:linear-gradient(180deg, rgba(245,235,255,0.6), rgba(250,240,255,0.9)); padding:22px; border-radius:10px; border:1px dashed rgba(155,93,229,0.4); text-align:left}
+    .letter p{line-height:1.6; font-size:16px; margin:0 0 12px}
+    .back-btn{margin-top:14px; background:var(--celeste-oscuro); border:none; padding:10px 18px; border-radius:12px; color:white; font-weight:600; cursor:pointer; box-shadow:0 8px 20px rgba(155,93,229,0.18); transition:transform .18s}
+    .back-btn:active{transform:translateY(2px)}
+    .hearts{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:-1}
+    .heart{position:absolute; width:18px; height:18px; transform:rotate(-45deg); opacity:0.9}
+    .heart:before, .heart:after{content:''; position:absolute; width:18px; height:18px; background:var(--celeste-oscuro); border-radius:50%}
+    .heart:before{top:-9px; left:0}
+    .heart:after{left:9px; top:0}
+    @keyframes floatUp{
+      0%{transform: translateY(0) scale(0.9) rotate(-45deg); opacity:1}
+      80%{opacity:0.6}
+      100%{transform: translateY(-420px) scale(1.1) rotate(-45deg); opacity:0}
+    }
+    @media (max-width:560px){.sheet{padding:20px} .sheet h1{font-size:26px}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div id="thumb" class="note-thumb" title="Te llegó esta notita">
+      <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWM4dm00a3JxcTZ3MHY0emZxdmRxd3N2aWRjYmtwdmtxNHRiamM1MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/yFaVoocKapYwWjTqZ7/giphy.gif" alt="notita"/>
+    </div>
+    <div class="title">Te llegó esta notita</div>
+    <div id="sheetWrap" class="sheet-wrap">
+      <div class="sheet" role="region" aria-label="carta de amor">
+        <div class="hearts" id="hearts"></div>
+        <h1>Mi Niña</h1>
+        <div class="letter">
+          
+          <p>Desde que abrí mis pensamientos en tu dirección, mi día se vuelve más claro. 
+          Tu presencia ilumina incluso mis horas más cansadas, y tu sonrisa tiene 
+          la facilidad de dejarme sin palabras. Tus silencios, esos que solo tú sabes dar, 
+          me ayudan a comprender lo que las palabras no pueden explicar: que lo nuestro 
+          tiene algo especial, algo que no se ve, pero se siente fuerte dentro del corazón.</p>
+
+          <p>Quiero que sepas que te admiro por cómo eres —fuerte, tierna, real y tan 
+          llena de luz—. Admiro la forma en que enfrentas tus días, la manera en la que 
+          cuidas, la dulzura con la que amas y hasta esos pequeños detalles que ni tú 
+          notas pero que a mí me encantan. Si alguna vez dudas, recuerda que alguien 
+          guarda en esta hoja, y en su pecho, un cariño inmenso solo para ti: un cariño 
+          que no se apaga, que crece y que se hace más bonito contigo.</p>
+
+          <p>Y si algún día el mundo te pesa, aquí estaré. Para sostenerte, para
+          abrazarte, para recordarte lo increíble que eres y para caminar contigo 
+          incluso en tus días grises. Porque amarte se vuelve la parte favorita 
+          de mis días, y tú… tú eres la razón por la que mi corazón sueña y late más fuerte.</p>
+
+          <p>Con todo mi cariño,</p>
+          <p><strong>Frank</strong></p>
+
+          <!-- GIF agregado al final -->
+          <div style="text-align:center; margin-top:20px;">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnJzcmxhZW1mYWN4aHkzYWVxb2NxcmQwMGJzdzRtdzhlazlneGlvMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1JmGiBtqTuehfYxuy9/giphy.gif" 
+                 alt="corazoncito" 
+                 style="width:180px; border-radius:12px;">
+          </div>
+
+        </div>
+      </div>
+      <div style="text-align:center">
+        <button id="backBtn" class="back-btn">Regresar</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const thumb = document.getElementById('thumb');
+    const sheetWrap = document.getElementById('sheetWrap');
+    const heartsContainer = document.getElementById('hearts');
+    const backBtn = document.getElementById('backBtn');
+
+    thumb.addEventListener('click', ()=>{
+      thumb.style.display = 'none';
+      document.querySelector('.title').style.display = 'none';
+      sheetWrap.style.display = 'block';
+    });
+
+    backBtn.addEventListener('click', ()=>{
+      sheetWrap.style.display = 'none';
+      thumb.style.display = 'inline-block';
+      document.querySelector('.title').style.display = 'block';
+      clearInterval(heartsInterval);
+    });
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && sheetWrap.style.display === 'block'){
+        backBtn.click();
+      }
+    });
+
+    let heartsInterval = null;
+  </script>
+</body>
+</html>
